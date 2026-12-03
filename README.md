@@ -243,7 +243,7 @@ heat index against physical expectation) pass.
 
 ![tornado](figs/g2c_tornado.png)
 
-### Verifying if the signal is more significant than model error
+### Input uncertainty versus model error
 *`g3_signal.py`.*
 
 | Batch | Samples | E\* 5-95 % range | Width of ln E\* (5-95 %) |
@@ -384,7 +384,7 @@ and figures. Run in this order. The runtimes are on an i9-14900HX with 32 thread
 
 **How the long scripts behave** (`g3_signal.py`, `sobol_fragility.py`, `g4_runs.py`):
 - **Test mode.** Each has a `--test` flag: a few-minute mechanical and speed check that writes to separate `*_test*`
-  files and gives meaningless results. `--fresh` (Sobol, G4) clears that mode's log first.
+  files and gives meaningless results. `--fresh` (Sobol, Robustness) clears that mode's log first.
 - **Resume.** Each finished search is appended to a `.jsonl` log and flushed to disk, so an interrupted run resumes
   where it stopped. A half-written last line is detected and redone.
 - **Failures.** A failed search is retried once, then logged and retried on the next start.
@@ -405,14 +405,14 @@ Environment variables used only for development:
 | `setup.sh`, `setup_fw.py` | environment, FIREWALL clone at `88e99fc`, patches and hooks, data download |
 | `common.py` | paths, FIREWALL runner, config and particle I/O, fixed triangle sets, nominal config |
 | `knobs.py` | the knob layer (knob setting → particle file, config, hook environment), outputs, `find_k1star` |
-| `design.py` | input distributions and the Sobol design, shared by `sobol_fragility.py` and the G4 scripts |
+| `design.py` | input distributions and the Sobol design, shared by `sobol_fragility.py` and the robustness scripts |
 | `port_check.py`, `g2a_k4.py`, `onset_check.py` | numerics and port checks |
 | `g2b_oat.py`, `fig_g2b.py`, `g2c_tornado.py`, `fig_g2c.py` | one-at-a-time analysis |
-| `g3_signal.py`, `sobol_fragility.py`, `g4_runs.py`, `g4_reweight.py` | G3, Sobol and fragility, robustness |
-| `fw_pilot.ipynb` | G1 reproduction and G1b convergence studies (Google Colab) |
+| `g3_signal.py`, `sobol_fragility.py`, `g4_runs.py`, `g4_reweight.py` | Inputs vs model error, Sobol and fragility, robustness |
+| `fw_pilot.ipynb` | Reproduction and Convergence studies (Google Colab) |
 | `figs/` | all figures referenced above |
 | `results/` | logs and summaries behind every number in this README. |
-| `LICENSE.txt` | MIT License |
+| `LICENSE` | MIT License |
 
 ---
 
