@@ -1,0 +1,7 @@
+__pycache__/
+*.h5
+*.mat
+runs/
+.vscode/
+figs/*test*
+prereg.md
